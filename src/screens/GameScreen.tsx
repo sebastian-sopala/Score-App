@@ -1,5 +1,5 @@
-import React from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { IconButton } from '../components/IconButton';
 import { PlayerCard } from '../components/PlayerCard';
 import { Game } from '../types';
@@ -15,6 +15,14 @@ export const GameScreen: React.FC<GameScreenProps> = ({
     onUpdateScore,
     onBack,
 }) => {
+    const [refreshing, setRefreshing] = useState(false);
+
+    const onRefresh = React.useCallback(() => {
+        setRefreshing(true);
+        setTimeout(() => {
+            setRefreshing(false);
+        }, 1000);
+    }, []);
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -35,6 +43,13 @@ export const GameScreen: React.FC<GameScreenProps> = ({
                         onDecrement={(id) => onUpdateScore(game.id, id, -1)}
                     />
                 )}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        tintColor="#FFFFFF"
+                    />
+                }
             />
         </View>
     );

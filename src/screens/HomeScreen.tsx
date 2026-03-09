@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { GameCard } from '../components/GameCard';
 import { PinModal } from '../components/PinModal';
@@ -31,6 +31,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         setDeletingGameId(null);
     };
 
+    const [refreshing, setRefreshing] = useState(false);
+
+    const onRefresh = React.useCallback(() => {
+        setRefreshing(true);
+        // Firebase snapshot listeners update automatically, 
+        // so we just add a visual delay for UX.
+        setTimeout(() => {
+            setRefreshing(false);
+        }, 1000);
+    }, []);
+
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -53,6 +64,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         <Text style={styles.emptyText}>Brak aktywnych gier.</Text>
                         <Text style={styles.emptySubtext}>Rozpocznij nową rozgrywkę!</Text>
                     </View>
+                }
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        tintColor="#FFFFFF"
+                    />
                 }
             />
 
